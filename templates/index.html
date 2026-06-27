@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UniPortal — Student Management</title>
+    <meta name="description" content="UniPortal Student Management Dashboard — Manage student records, view analytics, and streamline university administration." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+    <!-- ── Sidebar ──────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__brand">
+            <div class="sidebar__logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m4 6 8-4 8 4"/>
+                    <path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/>
+                    <path d="M14 22v-4a2 2 0 0 0-4 0v4"/>
+                    <path d="M18 5v17"/>
+                    <path d="M6 5v17"/>
+                    <circle cx="12" cy="9" r="2"/>
+                </svg>
+            </div>
+            <div>
+                <span class="sidebar__brand-name">UniPortal</span>
+                <span class="sidebar__brand-tag">Admin Panel</span>
+            </div>
+        </div>
+
+        <nav class="sidebar__nav">
+            <span class="sidebar__section-label">Main Menu</span>
+            <a href="#" class="sidebar__link sidebar__link--active" id="nav-dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                Dashboard
+            </a>
+            <a href="#" class="sidebar__link" id="nav-students">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                Students
+                <span class="sidebar__badge" id="sidebar-count">0</span>
+            </a>
+            <a href="#" class="sidebar__link" id="nav-analytics">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18"/>
+                    <path d="m19 9-5 5-4-4-3 3"/>
+                </svg>
+                Analytics
+            </a>
+
+            <span class="sidebar__section-label">System</span>
+            <a href="#" class="sidebar__link" id="nav-settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+                Settings
+            </a>
+        </nav>
+
+        <div class="sidebar__footer">
+            <div class="sidebar__user">
+                <div class="sidebar__avatar">AD</div>
+                <div>
+                    <span class="sidebar__user-name">Admin</span>
+                    <span class="sidebar__user-role">Super Admin</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile sidebar toggle -->
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle sidebar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="15" y2="12"/>
+            <line x1="3" y1="18" x2="18" y2="18"/>
+        </svg>
+    </button>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- ── Main Content ─────────────────────────────────── -->
+    <main class="main" id="main-content">
+
+        <!-- Gradient Header -->
+        <header class="topbar" id="topbar">
+            <div class="topbar__inner">
+                <div class="topbar__left">
+                    <h1 class="topbar__title">Student Management</h1>
+                    <p class="topbar__subtitle">Track, manage, and organize your student records</p>
+                </div>
+                <div class="topbar__right">
+                    <div class="topbar__search">
+                        <svg class="topbar__search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.3-4.3"/>
+                        </svg>
+                        <input type="text" class="topbar__search-input" id="search-input" placeholder="Search students..." />
+                    </div>
+                    <button class="topbar__notif" id="notif-btn" title="Notifications">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                        </svg>
+                        <span class="topbar__notif-dot"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- ── Statistics Cards ────────────────────────── -->
+            <section class="stats" id="stats-section">
+                <div class="stat-card stat-card--total" id="stat-total">
+                    <div class="stat-card__icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <div class="stat-card__data">
+                        <span class="stat-card__value" id="stat-total-val">0</span>
+                        <span class="stat-card__label">Total Students</span>
+                    </div>
+                    <div class="stat-card__trend stat-card__trend--up">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg>
+                        Active
+                    </div>
+                </div>
+
+                <div class="stat-card stat-card--new" id="stat-new">
+                    <div class="stat-card__icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <line x1="19" y1="8" x2="19" y2="14"/>
+                            <line x1="22" y1="11" x2="16" y2="11"/>
+                        </svg>
+                    </div>
+                    <div class="stat-card__data">
+                        <span class="stat-card__value" id="stat-new-val">0</span>
+                        <span class="stat-card__label">New This Session</span>
+                    </div>
+                    <div class="stat-card__trend stat-card__trend--neutral">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/></svg>
+                        Latest
+                    </div>
+                </div>
+
+                <div class="stat-card stat-card--rate" id="stat-rate">
+                    <div class="stat-card__icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <div class="stat-card__data">
+                        <span class="stat-card__value" id="stat-rate-val">0%</span>
+                        <span class="stat-card__label">Growth Rate</span>
+                    </div>
+                    <div class="stat-card__trend stat-card__trend--up">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg>
+                        Rising
+                    </div>
+                </div>
+
+                <div class="stat-card stat-card--domains" id="stat-domains">
+                    <div class="stat-card__icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                        </svg>
+                    </div>
+                    <div class="stat-card__data">
+                        <span class="stat-card__value" id="stat-domains-val">0</span>
+                        <span class="stat-card__label">Email Domains</span>
+                    </div>
+                    <div class="stat-card__trend stat-card__trend--neutral">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/></svg>
+                        Unique
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Two-Column Layout ──────────────────────── -->
+            <div class="grid-layout">
+
+                <!-- Form Panel -->
+                <section class="panel panel--form" id="form-panel">
+                    <div class="panel__header">
+                        <h2 class="panel__title" id="form-panel-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <line x1="19" y1="8" x2="19" y2="14"/>
+                                <line x1="22" y1="11" x2="16" y2="11"/>
+                            </svg>
+                            <span id="form-title-text">Enroll New Student</span>
+                        </h2>
+                    </div>
+                    <form id="student-form" class="enroll-form" autocomplete="off">
+                        <input type="hidden" id="student-id" value="" />
+
+                        <div class="field">
+                            <label class="field__label" for="student-name">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                Full Name
+                            </label>
+                            <input type="text" id="student-name" class="field__input" placeholder="e.g. John Doe" required />
+                        </div>
+
+                        <div class="field">
+                            <label class="field__label" for="student-email">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                                </svg>
+                                Email Address
+                            </label>
+                            <input type="email" id="student-email" class="field__input" placeholder="e.g. john@university.edu" required />
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="btn btn--primary" id="submit-btn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" id="submit-icon">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                <span id="submit-btn-text">Enroll Student</span>
+                            </button>
+                            <button type="button" class="btn btn--outline" id="cancel-btn" style="display:none;" onclick="cancelEdit()">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Quick Tips -->
+                    <div class="tips">
+                        <div class="tips__icon">💡</div>
+                        <div>
+                            <strong>Quick Tip</strong>
+                            <p>Use a valid university email to keep records organized. Click any row to view details.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Student List Panel -->
+                <section class="panel panel--list" id="list-panel">
+                    <div class="panel__header">
+                        <h2 class="panel__title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                            Student Directory
+                            <span class="panel__count" id="panel-count">0</span>
+                        </h2>
+                        <button class="btn btn--icon-sm" id="refresh-btn" onclick="fetchStudents()" title="Refresh list">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21.5 2v6h-6"/>
+                                <path d="M2.5 22v-6h6"/>
+                                <path d="M2 11.5a10 10 0 0 1 18.8-4.3"/>
+                                <path d="M22 12.5a10 10 0 0 1-18.8 4.2"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div class="empty" id="empty-state">
+                        <div class="empty__illustration">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+                                <path d="m4 6 8-4 8 4"/>
+                                <path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/>
+                                <path d="M14 22v-4a2 2 0 0 0-4 0v4"/>
+                                <path d="M18 5v17"/>
+                                <path d="M6 5v17"/>
+                            </svg>
+                        </div>
+                        <h3 class="empty__title">No Students Enrolled</h3>
+                        <p class="empty__desc">Start by enrolling your first student using the form on the left.</p>
+                    </div>
+
+                    <!-- Student Table -->
+                    <div class="table-wrap" id="table-wrap" style="display:none;">
+                        <table class="data-table" id="students-table">
+                            <thead>
+                                <tr>
+                                    <th class="th-id">#</th>
+                                    <th>Student</th>
+                                    <th>Email</th>
+                                    <th class="th-actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div><!-- .grid-layout -->
+        </div><!-- .content -->
+    </main>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

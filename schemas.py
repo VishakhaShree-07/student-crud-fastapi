@@ -1,10 +1,17 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
+
 
 class StudentCreate(BaseModel):
     name: str
     email: str
 
-class Student(StudentCreate):
+
+class StudentUpdate(BaseModel):
+    name: str
+    email: str
+
+
+class StudentResponse(StudentCreate):
     id: int
 
     class Config:
